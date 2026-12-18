@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GURU | AI Resume Analyzer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #050505;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #d4af37;
+    filter: blur(180px);
+    opacity: .12;
+    top: -150px;
+    left: -100px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #b8860b;
+    filter: blur(180px);
+    opacity: .08;
+    bottom: -100px;
+    right: -100px;
+    z-index: -1;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(10,10,10,.9);
+    border-bottom: 1px solid #55451e;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    color: #e5c45b;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e5c45b;
+}
+
+/* HERO */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle,#29200b 0%,#090909 50%,#000 100%);
+}
+
+.tag {
+    display: inline-block;
+    color: #e5c45b;
+    border: 1px solid #a88729;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,75px);
+    font-weight: 900;
+    line-height: 1.15;
+    animation: glow 2s infinite alternate;
+}
+
+.gold {
+    color: #e5c45b;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 25px auto;
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(45deg,#9e771b,#ffe58a,#b38b22);
+    color: #000;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .4s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #d4af37;
+}
+
+/* AI ROBOT */
+.ai-box {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: linear-gradient(145deg,#191919,#050505);
+    border: 1px solid #b89532;
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(212,175,55,.12);
+}
+
+.robot {
+    font-size: 85px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.ai-box h2 {
+    color: #e5c45b;
+    margin: 20px;
+}
+
+.ai-box p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* SECTION */
+.section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section-title {
+    color: #e5c45b;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* UPLOAD */
+.upload-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 25px;
+    background: #111;
+    border: 2px dashed #b89532;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.upload-box:hover {
+    box-shadow: 0 0 25px rgba(212,175,55,.2);
+}
+
+.upload-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.upload-box h3 {
+    color: #e5c45b;
+    margin-bottom: 12px;
+}
+
+.upload-box p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    color: white;
+    background: #222;
+    border-radius: 10px;
+    border: 1px solid #705a24;
+}
+
+.file-name {
+    color: #ffe58a;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.analyze-btn {
+    margin-top: 25px;
+    padding: 14px 35px;
+    background: linear-gradient(45deg,#9e771b,#ffe58a);
+    color: black;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.analyze-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #d4af37;
+}
+
+/* RESULTS */
+#results {
+    display: none;
+    max-width: 700px;
+    margin: 35px auto 0;
+    padding: 30px;
+    text-align: left;
+    background: #161616;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+}
+
+#results h3 {
+    color: #e5c45b;
+    margin-bottom: 20px;
+}
+
+.result-line {
+    color: #ddd;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+}
+
+#status {
+    color: #ffe58a;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg,#1a1a1a,#080808);
+    padding: 35px 22px;
+    border: 1px solid #685322;
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #ffe58a;
+    box-shadow: 0 0 25px rgba(212,175,55,.2);
+}
+
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #e5c45b;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+}
+
+.step {
+    padding: 25px;
+    border-bottom: 2px solid #d4af37;
+    background: #121212;
+    border-radius: 12px;
+}
+
+.step h3 {
+    color: #e5c45b;
+    margin-bottom: 12px;
+}
+
+/* ABOUT */
+.about {
+    max-width: 900px;
+    margin: auto;
+    background: #111;
+    padding: 35px;
+    border-left: 4px solid #d4af37;
+    border-radius: 12px;
+    color: #ccc;
+    line-height: 2;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #101010;
+    border-top: 1px solid #725c23;
+}
+
+footer h2 {
+    color: #e5c45b;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #aaa;
+    line-height: 2;
+}
+
+/* ANIMATIONS */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 8px #d4af37;
+    }
+    to {
+        text-shadow: 0 0 35px #ffe58a;
+    }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@media(max-width:650px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">GURU<span>.AI</span></div>
+
+    <div>
+        <a href="#home">HOME</a>
+        <a href="#analyzer">ANALYZER</a>
+        <a href="#features">FEATURES</a>
+        <a href="#about">ABOUT</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <div class="tag">✦ NEXT GENERATION AI TECHNOLOGY ✦</div>
+
+        <h1>
+            AI RESUME<br>
+            <span class="gold">ANALYZER</span>
+        </h1>
+
+        <p>
+            Upgrade Your Career With Smart Resume Insights.
+            Discover your resume strengths, improve your skills
+            and prepare for your dream job.
+        </p>
+
+        <a href="#analyzer" class="btn">START ANALYZING →</a>
+    </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="ai-box">
+    <div class="robot">🤖</div>
+
+    <h2>GURU AI ASSISTANT</h2>
+
+    <p>
+        Hello! I am GURU AI Assistant.
+        <br>
+        Upload your resume and explore your career profile.
+        <br>
+        Let's make your career future brighter!
+    </p>
+</section>
+
+<!-- RESUME ANALYZER -->
+<section class="section" id="analyzer">
+
+    <h2 class="section-title">RESUME ANALYZER</h2>
+
+    <p class="section-desc">
+        Upload your resume and get a basic instant profile analysis.
+    </p>
+
+    <div class="upload-box">
+
+        <div class="upload-icon">📄</div>
+
+        <h3>UPLOAD YOUR RESUME</h3>
+
+        <p>Choose a PDF or TXT resume file</p>
+
+        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,.txt"
+            onchange="showFileName()"
+        >
+
+        <div class="file-name" id="fileName">
+            No file selected
+        </div>
+
+        <button class="analyze-btn" onclick="analyzeResume()">
+            ⚡ ANALYZE MY RESUME
+        </button>
+
+        <div id="status"></div>
+
+    </div>
+
+    <div id="results">
+
+        <h3>👑 RESUME PROFILE REPORT</h3>
+
+        <div class="result-line" id="fileResult"></div>
+        <div class="result-line" id="typeResult"></div>
+        <div class="result-line" id="sizeResult"></div>
+        <div class="result-line" id="keywordResult"></div>
+
+        <p style="color:#aaa;margin-top:20px;">
+            Note: This is a basic browser-based file check,
+            not a professional AI resume score.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+
+    <h2 class="section-title">PREMIUM FEATURES</h2>
+
+    <p class="section-desc">
+        Smart tools for your career development.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">📄</div>
+            <h3>Resume Upload</h3>
+            <p>Upload your resume in supported file formats.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>Explore smart career guidance possibilities.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Resume Insights</h3>
+            <p>View basic resume file and keyword information.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Career Growth</h3>
+            <p>Prepare for your professional career journey.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+
+    <h2 class="section-title">HOW IT WORKS</h2>
+
+    <p class="section-desc">
+        Four simple steps to get started.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <h3>01. Upload</h3>
+            <p>Select your resume file.</p>
+        </div>
+
+        <div class="step">
+            <h3>02. Analyze</h3>
+            <p>Start the resume analysis.</p>
+        </div>
+
+        <div class="step">
+            <h3>03. Review</h3>
+            <p>Check the basic file insights.</p>
+        </div>
+
+        <div class="step">
+            <h3>04. Improve</h3>
+            <p>Enhance your resume for your career.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <h2 class="section-title">ABOUT OUR PROJECT</h2>
+
+    <div class="about">
+        GURU AI Resume Analyzer is a modern web project
+        designed to provide a premium resume upload
+        experience and basic resume file insights.
+
+        <br><br>
+
+        Our mission is to help students and job seekers
+        understand their career documents and prepare
+        for better professional opportunities.
+
+        <br><br>
+
+        Designed with a premium Black, White and Royal
+        Gold interface.
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>GURU.AI 👑</h2>
+
+    <p>AI RESUME ANALYZER</p>
+
+    <p>Designed & Developed by GURU</p>
+
+    <p>BLACK | PREMIUM WHITE | ROYAL GOLD</p>
+
+    <p>© 2026 GURU AI. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function showFileName() {
+
+    const file = document.getElementById("resumeFile").files[0];
+
+    document.getElementById("fileName").textContent =
+        file ? "Selected: " + file.name : "No file selected";
+
+    document.getElementById("results").style.display = "none";
+    document.getElementById("status").textContent = "";
+}
+
+function analyzeResume() {
+
+    const fileInput = document.getElementById("resumeFile");
+    const file = fileInput.files[0];
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
+
+    if (!file) {
+        status.textContent = "⚠ Please upload your resume first!";
+        return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!["pdf", "txt"].includes(extension)) {
+        status.textContent = "⚠ Please select a PDF or TXT file.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        status.textContent = "⚠ File size must be below 5 MB.";
+        return;
+    }
+
+    status.textContent = "⚡ GURU AI is checking your resume file...";
+
+    results.style.display = "none";
+
+    setTimeout(() => {
+
+        document.getElementById("fileResult").textContent =
+            "📄 File Name: " + file.name;
+
+        document.getElementById("typeResult").textContent =
+            "📁 File Type: " + extension.toUpperCase();
+
+        document.getElementById("sizeResult").textContent =
+            "💾 File Size: " + (file.size / 1024).toFixed(2) + " KB";
+
+        document.getElementById("keywordResult").textContent =
+            "👑 File Check: Successfully uploaded";
+
+        status.textContent = "✔ BASIC FILE CHECK COMPLETED!";
+
+        results.style.display = "block";
+
+        results.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 1500);
+
+}
+
+</script>
+
+</body>
+</html>
